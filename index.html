@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Product Catalog</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            E-Commerce Product Catalog
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#" onclick="showPage('home')">Home</a>
+            </li>
+
+            <li>
+                <a href="#" onclick="showPage('products')">Products</a>
+            </li>
+
+            <li>
+                <a href="#" onclick="showPage('about')">About</a>
+            </li>
+
+            <li>
+                <a href="#" onclick="showPage('contact')">Contact</a>
+            </li>
+
+        </ul>
+
+        <div class="nav-actions">
+
+            <button id="themeBtn"
+                    onclick="toggleTheme()">
+                🌙
+            </button>
+
+            <div class="cart-icon">
+                🛒 Cart
+                <span id="cartCount">0</span>
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- Home -->
+
+    <section id="home"
+             class="page active-page">
+
+        <div class="hero">
+
+            <h1>
+                Smart Shopping Experience
+            </h1>
+
+            <p>
+                Explore products, search instantly,
+                filter categories and enjoy a modern
+                e-commerce experience.
+            </p>
+
+            <button onclick="showPage('products')">
+                Explore Products
+            </button>
+
+        </div>
+
+        <!-- Stats -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h2>20+</h2>
+                <p>Products</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>4</h2>
+                <p>Categories</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>100%</h2>
+                <p>Responsive</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Products -->
+
+    <section id="products"
+             class="page">
+
+        <h2>
+            Product Catalog
+        </h2>
+
+        <div class="filter-section">
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search Products..."
+                   onkeyup="searchProducts()">
+
+            <select id="categoryFilter"
+                    onchange="filterCategory()">
+
+                <option value="all">
+                    All Categories
+                </option>
+
+                <option value="electronics">
+                    Electronics
+                </option>
+
+                <option value="jewelery">
+                    Jewellery
+                </option>
+
+                <option value="men's clothing">
+                    Men's Clothing
+                </option>
+
+                <option value="women's clothing">
+                    Women's Clothing
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Loading -->
+
+        <div id="loader"
+             class="loader">
+        </div>
+
+        <!-- Products -->
+
+        <div id="productContainer"
+             class="product-container">
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <section id="about"
+             class="page">
+
+        <div class="about-box">
+
+            <h2>
+                About This Project
+            </h2>
+
+            <p>
+
+               <p>
+    This E-Commerce Product Catalog Web Application
+    is developed using HTML, CSS and JavaScript.
+
+    The project fetches product data from a REST API
+    and displays it dynamically to users.
+
+    It includes features such as product search,
+    category filtering, product details view,
+    shopping cart counter, dark/light mode and
+    responsive design.
+</p>
+
+                It demonstrates:
+
+            </p>
+
+            <ul>
+
+                <li>Fetch API</li>
+
+                <li>Async / Await</li>
+
+                <li>REST API Integration</li>
+
+                <li>Client Side Routing</li>
+
+                <li>Dynamic DOM Manipulation</li>
+
+                <li>Responsive UI Design</li>
+
+                <li>Dark / Light Theme</li>
+
+                <li>Shopping Cart System</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section id="contact"
+             class="page">
+
+        <div class="contact-box">
+
+            <h2>
+                Contact Us
+            </h2>
+
+            <form id="contactForm">
+
+                <input type="text"
+                       id="name"
+                       placeholder="Your Name">
+
+                <input type="email"
+                       id="email"
+                       placeholder="Your Email">
+
+                <textarea id="message"
+                          rows="5"
+                          placeholder="Your Message"></textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Product Modal -->
+
+    <div id="productModal"
+         class="modal">
+
+        <div class="modal-content">
+
+            <span class="close"
+                  onclick="closeModal()">
+                &times;
+            </span>
+
+            <div id="modalBody">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            Developed by Kapil Sharma |
+           E-Commerce Product Catalog Web Application
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
